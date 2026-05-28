@@ -1,0 +1,251 @@
+/* Reset Completo y Variables Globales */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: #060b19;
+    color: #e2e8f0;
+    min-height: 100vh;
+    padding: 40px 20px;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Efectos de luces de fondo (Neon Spheres) */
+.background-decorations {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.15;
+}
+
+.c1 { width: 500px; height: 500px; background: #38bdf8; top: -100px; left: -100px; }
+.c2 { width: 600px; height: 600px; background: #818cf8; bottom: -200px; right: -100px; }
+
+/* Tipografía de Cabecera */
+header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+header h1 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #38bdf8, #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+header h2 {
+    font-size: 1.2rem;
+    color: #64748b;
+    margin-top: 10px;
+    font-weight: 400;
+}
+
+/* Envoltorio del Mapa Mental */
+.mindmap-wrapper {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+/* Nodo Central 3D Glassmorphism */
+.central-node {
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 8px;
+    border-radius: 50px;
+    border: 2px solid rgba(56, 189, 248, 0.3);
+    box-shadow: 0 0 40px rgba(56, 189, 248, 0.2), inset 0 0 20px rgba(255,255,255,0.05);
+    margin-bottom: 60px;
+    position: relative;
+    z-index: 5;
+}
+
+.node-core {
+    background: linear-gradient(135deg, #0284c7, #4f46e5);
+    padding: 20px 45px;
+    border-radius: 40px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.central-node h3 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 2px;
+}
+
+.central-node span {
+    font-size: 0.9rem;
+    color: #bae6fd;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* Conectores Visuales Inteligentes para Escritorio */
+@media (min-width: 1025px) {
+    .mindmap-wrapper::before {
+        content: '';
+        position: absolute;
+        top: 60px;
+        left: 50%;
+        width: 2px;
+        height: calc(100% - 150px);
+        background: linear-gradient(to bottom, #38bdf8, rgba(79, 70, 229, 0.2));
+        z-index: 1;
+        transform: translateX(-50%);
+    }
+}
+
+/* Grilla Organizada de Ramas */
+.mindmap-branches {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 35px;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+/* Tarjetas de Ejes Estilo Cyber-Panel */
+.branch-card {
+    background: rgba(30, 41, 59, 0.4);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 24px;
+    padding: 25px;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+}
+
+/* Bordes superiores personalizados por Eje */
+.social { border-top: 5px solid #ef4444; }
+.ambiental { border-top: 5px solid #10b981; }
+.economico { border-top: 5px solid #f59e0b; }
+.institucional { border-top: 5px solid #6366f1; }
+
+/* Brillo Neón en las Tarjetas Principales al hacer Hover */
+.social:hover { box-shadow: 0 10px 30px rgba(239, 68, 68, 0.15); border-color: #f87171; }
+.ambiental:hover { box-shadow: 0 10px 30px rgba(16, 185, 129, 0.15); border-color: #34d399; }
+.economico:hover { box-shadow: 0 10px 30px rgba(245, 158, 11, 0.15); border-color: #fbbf24; }
+.institucional:hover { box-shadow: 0 10px 30px rgba(99, 102, 241, 0.15); border-color: #818cf8; }
+
+/* Encabezados de Ramas */
+.branch-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.branch-header .icon {
+    font-size: 1.5rem;
+}
+
+.branch-header h3 {
+    font-size: 1.25rem;
+    color: #f8fafc;
+    font-weight: 700;
+}
+
+/* Nodos ODS Individuales Avanzados */
+.ods-node {
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-left: 5px solid var(--ods-color);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    transition: all 0.3s ease;
+}
+
+.ods-node:last-child {
+    margin-bottom: 0;
+}
+
+.ods-node:hover {
+    transform: translateX(8px) scale(1.02);
+    background: rgba(15, 23, 42, 0.8);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    border-color: rgba(255, 255, 255, 0.1) rgba(255, 255, 255, 0.1) rgba(255, 255, 255, 0.1) var(--ods-color);
+}
+
+/* Tipografía de los ODS */
+.ods-node h4 {
+    font-size: 1rem;
+    color: #f1f5f9;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.ods-node .meta {
+    font-size: 0.82rem;
+    color: #94a3b8;
+    line-height: 1.5;
+    margin-bottom: 4px;
+}
+
+.ods-node .meta strong {
+    color: #cbd5e1;
+}
+
+/* Pastillas de Ministerios Chilenos */
+.ministerio {
+    display: inline-block;
+    font-size: 0.73rem;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.05);
+    color: #38bdf8;
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin-top: 10px;
+    border: 1px solid rgba(56, 189, 248, 0.15);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Cambiar el color de la pastilla según el ODS activo */
+.ods-node:hover .ministerio {
+    background: var(--ods-color);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+/* Responsividad Impecable */
+@media (max-width: 768px) {
+    body { padding: 20px 10px; }
+    header h1 { font-size: 1.9rem; }
+    .central-node { margin-bottom: 40px; }
+    .node-core { padding: 15px 30px; }
+    .central-node h3 { font-size: 1.4rem; }
+    .mindmap-branches { gap: 20px; }
+}
+
